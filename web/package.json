@@ -45,7 +45,7 @@
   },
   "overrides": {
     "eslint-plugin-jsx-a11y": {
-      "eslint": "10.13.0"
+      "eslint": "$eslint"
     }
   }
 }
