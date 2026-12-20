@@ -68,3 +68,10 @@ status: open
 class: bug
 
 Host venv lacks beatcore, so task analyse falls back to docker; the bind mount built from the Windows ROOT path fails with 'invalid mode /app/uploads'. task run on the host cannot analyse. Seen 2026-10-28 while capturing website screenshots.
+
+## 5 security:deps skips app/requirements.txt and web/package-lock.json
+
+status: open
+class: tooling
+
+task security:deps looks only at the repository root and printed 'no osv-scanner, uv.lock, requirements.txt or package-lock.json; skipped' on 2026-12-20, so app/requirements.txt, requirements-dev.txt and web/package-lock.json are never audited.
