@@ -1,0 +1,3 @@
+# The root Taskfile points LINT_CFG at the repository root, so lint:docker:check reads its
+# hadolint config from here. Same setting as .crepidoma/configs/.hadolint.yaml.
+failure-threshold: warning
