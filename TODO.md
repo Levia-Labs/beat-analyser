@@ -68,3 +68,17 @@ status: open
 class: bug
 
 Host venv lacks beatcore, so task analyse falls back to docker; the bind mount built from the Windows ROOT path fails with 'invalid mode /app/uploads'. task run on the host cannot analyse. Seen 2026-10-28 while capturing website screenshots.
+
+## 5 security:deps skips app/requirements.txt and web/package-lock.json
+
+status: open
+class: tooling
+
+task security:deps looks only at the repository root and printed 'no osv-scanner, uv.lock, requirements.txt or package-lock.json; skipped' on 2026-12-20, so app/requirements.txt, requirements-dev.txt and web/package-lock.json are never audited.
+
+## 6 Shared lint:check fails here: lint:web:check wants a root .prettierrc and an eslint config
+
+status: open
+class: tooling
+
+Root Taskfile sets LINT_CFG to the repo root, so the shared lint:web:check opens .prettierrc and eslint.config.js there, which do not exist (web/ has its own via task web:check). It also passes --log-level, which the resolved prettier rejects. validate, CI and pre-commit do not call lint:check, so nothing gates on it. Found 2026-12-20.
