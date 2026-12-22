@@ -7,7 +7,7 @@
 # image.
 
 # The SPA in web/, built once; only its dist/ reaches the runtime image, so Node does not.
-FROM node:26.13.0-slim AS web
+FROM node:26.15.0-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -23,7 +23,7 @@ FROM rust:1.99-slim AS rust
 
 # Held at 3.14: Dependabot offered 3.15.0, but onnxruntime 1.32.0 ships no CPython 3.15
 # wheel yet, so pip finds no distribution and the build stops (2026-12-20).
-FROM python:3.14.7-slim AS build
+FROM python:3.15.2-slim AS build
 
 # gcc is the linker rustc calls. The base image tag is pinned; an unpinned apt package takes
 # Debian security updates on rebuild.
@@ -50,7 +50,7 @@ COPY beatcore /tmp/beatcore
 RUN pip install --no-cache-dir /tmp/beatcore
 
 
-FROM python:3.14.7-slim
+FROM python:3.15.2-slim
 
 # The base image tag is pinned; an unpinned apt package takes Debian security updates on rebuild.
 # hadolint ignore=DL3008
