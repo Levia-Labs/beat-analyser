@@ -107,7 +107,7 @@ denied with the `rtk` prefix too; a new deny rule needs both forms.
 
 ## Models
 
-1. Orchestration: Opus (`claude-opus-5-5`). Subagents: Sonnet (`claude-sonnet-5-5`), set as
+1. Orchestration: Opus (`claude-opus-5-6`). Subagents: Sonnet (`sonnet`), set as
    `CLAUDE_CODE_SUBAGENT_MODEL` in [.claude/settings.json](.claude/settings.json).
 2. `task claude:budget` before a batch of agents. A PreToolUse hook refuses new agents at
    95 percent of any usage window, a catch-all agent type, and a seventh lane.

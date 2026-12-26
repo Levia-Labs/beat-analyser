@@ -1,7 +1,8 @@
 {
-  "model": "claude-opus-5-5",
+  "effortLevel": "high",
+  "model": "claude-opus-5-6",
   "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
     "GRAPHIFY_CLAUDE_CLI_MODEL": "haiku",
     "SECURITY_REVIEW_MODEL": "claude-sonnet-5-5",
     "CLAUDE_CODE_DISABLE_ARTIFACT": "1",
