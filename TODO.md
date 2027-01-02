@@ -82,3 +82,17 @@ status: open
 class: tooling
 
 Root Taskfile sets LINT_CFG to the repo root, so the shared lint:web:check opens .prettierrc and eslint.config.js there, which do not exist (web/ has its own via task web:check). It also passes --log-level, which the resolved prettier rejects. validate, CI and pre-commit do not call lint:check, so nothing gates on it. Found 2026-12-20.
+
+## 7 validate:deep calls audit:venv, which no include defines
+
+status: open
+class: bug
+
+task audit:venv fails with 'Task "audit:venv" does not exist', while the root Taskfile's validate:deep lists it. tasks/audit/Taskfile.yml defines venv. Found 2027-01-02.
+
+## 8 validate workflow has not run since 2026-10-30
+
+status: open
+class: tooling
+
+gh run list --workflow validate.yml shows no push or pull_request run after 2026-10-30, and open PRs report no checks, although the workflow is active and triggers on both. Cause unknown. Found 2027-01-02.
