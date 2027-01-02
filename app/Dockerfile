@@ -18,12 +18,12 @@ ENV VITE_COMMIT=$VITE_COMMIT
 RUN npm run build
 
 
-FROM rust:1.99-slim AS rust
+FROM rust:1.100-slim AS rust
 
 
 # Held at 3.14: Dependabot offers 3.15, but onnxruntime 1.32.0 ships no CPython 3.15
 # wheel yet, so pip finds no distribution and the build stops (checked 2027-01-02).
-FROM python:3.14.7-slim AS build
+FROM python:3.15.3-slim AS build
 
 # gcc is the linker rustc calls. The base image tag is pinned; an unpinned apt package takes
 # Debian security updates on rebuild.
@@ -50,7 +50,7 @@ COPY beatcore /tmp/beatcore
 RUN pip install --no-cache-dir /tmp/beatcore
 
 
-FROM python:3.14.7-slim
+FROM python:3.15.3-slim
 
 # The base image tag is pinned; an unpinned apt package takes Debian security updates on rebuild.
 # hadolint ignore=DL3008
